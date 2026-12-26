@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 242" role="img" aria-labelledby="title desc">
+  <title id="title">Reading flash through a standard HBM4 controller</title>
+  <desc id="desc">The accelerator writes a submission and reads completion status on channel 0. It reads data over channels 1 to 31 from SRAM on the flash base die, where the pages arrive from NAND.</desc>
+  <style>
+    :root {color-scheme:light dark; --ink:#30312e; --muted:#5f615b; --line:#a9aaa2; --band:#efece5; --page:#fcfbf8; --teal:#376969; --red:#a14031}
+    @media (prefers-color-scheme:dark) {
+      :root {--ink:#e1dfd8; --muted:#b6b5ae; --line:#676963; --band:#292c2d; --page:#191b1c; --teal:#8bbaba; --red:#e58b76}
+    }
+    text {font:14px 'Helvetica Neue',Arial,sans-serif; text-anchor:middle; fill:var(--ink)}
+    .label {font-weight:600}
+    .note {fill:var(--muted); font-size:13px}
+    .control {fill:var(--teal)}
+    .data {fill:var(--red)}
+    .queue {fill:var(--page);font-weight:600;font-size:13px}
+  </style>
+  <rect x="3" y="4" width="354" height="37" rx="2" fill="var(--band)"/>
+  <text class="label" x="180" y="27">Accelerator · HBM4 controller</text>
+  <text class="note" x="120" y="68">Channel 0</text>
+  <text class="note" x="294" y="68">Channels 1–31</text>
+  <path d="M120 41v10 M120 75v7H63v28 M120 82h57v28" stroke="var(--teal)" fill="none" stroke-width="1.6"/>
+  <path class="control" d="M58 104h10l-5 8z M172 91h10l-5-8z"/>
+  <path d="M294 41v10 M294 75v35" stroke="var(--red)" stroke-width="2"/>
+  <path class="data" d="M289 82h10l-5-8z"/>
+  <rect x="3" y="115" width="354" height="74" rx="2" fill="var(--band)"/>
+  <rect class="control" x="11" y="123" width="104" height="30" rx="2"/>
+  <rect class="control" x="125" y="123" width="104" height="30" rx="2"/>
+  <rect class="data" x="239" y="123" width="110" height="30" rx="2"/>
+  <text class="queue" x="63" y="143">Submission</text>
+  <text class="queue" x="177" y="143">Completion</text>
+  <text class="queue" x="294" y="143">Data</text>
+  <text class="label" x="180" y="176">SRAM on the HBF base die</text>
+  <path d="M180 190v15" stroke="var(--line)" stroke-width="1.7"/>
+  <path d="M175 196h10l-5-7z" fill="var(--line)"/>
+  <rect x="3" y="205" width="354" height="33" rx="2" fill="var(--band)"/>
+  <text class="label" x="180" y="227">NAND flash</text>
+</svg>

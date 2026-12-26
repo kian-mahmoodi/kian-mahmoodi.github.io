@@ -1,0 +1,258 @@
+# Date of the last site content change, independent of build time.
+last_updated: "2026-12-26"
+
+news:
+  - year: 2026
+    items:
+      - "Our [paper on a unified HBM–HBF interface](https://doi.org/10.1109/LCA.2026.3761083) was published in *IEEE Computer Architecture Letters*."
+      - "Presented [*A Case Study of High Bandwidth Flash*](https://yarch2026.epfl.ch/) at YArch, a workshop at [ISCA 2026](https://iscaconf.org/isca2026/program/workshops.php)."
+      - "Received the NSF Graduate Research Fellowship (GRFP) to support three years of my PhD."
+      - "Cornell’s Duffield College of Engineering awarded me the Robert F. Smith Graduate Fellowship for my first year."
+  - year: 2025
+    items:
+      - "Attended [FMS 2025](https://futurememorystorage.com/) to learn about emerging memory technologies and meet researchers and engineers."
+      - "Presented *High Bandwidth Flash: High Capacity Addition to Memory* at the annual meeting of the ACE Center for Evolvable Computing."
+      - "Awarded summer funding through the Cornell Engineering Undergraduate Research Grant."
+      - "[EchoForce](https://doi.org/10.1145/3715071.3750405), our paper on estimating grip force with a wristband, was accepted at ISWC 2025."
+      - "Received an honorable mention in the [CRA Outstanding Undergraduate Researcher Awards](https://cra.org/about/awards/outstanding-undergraduate-researcher-award/)."
+  - year: 2024
+    items:
+      - "Worked on *Intelligent Wearables with Acoustic Sensing* as an REU student at Cornell."
+
+# The publication list is grouped by research area, then ordered newest first.
+publications:
+  - area: Computer architecture & AI systems
+    papers:
+      - title: A Unified HBM–HBF Interface for AI Accelerators
+        authors: [Rachel Lee, Kian Mahmoodi, Jinkwon Kim, Mohammad Alian]
+        venue: IEEE Computer Architecture Letters
+        year: 2026
+        doi: 10.1109/LCA.2026.3761083
+        bibtex: |-
+          @article{lee2026unified,
+            title = {A Unified {HBM}--{HBF} Interface for {AI} Accelerators},
+            author = {Lee, Rachel and Mahmoodi, Kian and Kim, Jinkwon and Alian, Mohammad},
+            journal = {IEEE Computer Architecture Letters},
+            year = {2026},
+            doi = {10.1109/LCA.2026.3761083}
+          }
+  - area: Earlier work in HCI
+    compact: true
+    papers:
+      - title: "EchoForce: Continuous Grip Force Estimation from Skin Deformation Using Active Acoustic Sensing on a Wristband"
+        short_title: EchoForce
+        topic: Grip force sensing
+        short_venue: ISWC
+        authors: [Kian Mahmoodi, Yudong Xie, Tan Gemicioglu, Chi-Jung Lee, Jiwan Kim, Cheng Zhang]
+        equal: 3
+        venue: ACM International Symposium on Wearable Computers (ISWC)
+        year: 2025
+        doi: 10.1145/3715071.3750405
+        arxiv: "2507.20437"
+        bibtex: |-
+          @inproceedings{mahmoodi2025echoforce,
+            title = {{EchoForce}: Continuous Grip Force Estimation from Skin Deformation Using Active Acoustic Sensing on a Wristband},
+            author = {Mahmoodi, Kian and Xie, Yudong and Gemicioglu, Tan and Lee, Chi-Jung and Kim, Jiwan and Zhang, Cheng},
+            booktitle = {Proceedings of the 2025 ACM International Symposium on Wearable Computers},
+            year = {2025},
+            pages = {53--60},
+            doi = {10.1145/3715071.3750405}
+          }
+      - title: "WristSonic: Enabling Fine-grained Hand-Face Interactions on Smartwatches Using Active Acoustic Sensing"
+        short_title: WristSonic
+        topic: Hand–face interactions
+        short_venue: arXiv
+        authors: [Saif Mahmud, Kian Mahmoodi, Chi-Jung Lee, Francois Guimbretiere, Cheng Zhang]
+        venue: arXiv preprint
+        year: 2024
+        arxiv: "2411.08217"
+        bibtex: |-
+          @misc{mahmud2024wristsonic,
+            title = {{WristSonic}: Enabling Fine-grained Hand-Face Interactions on Smartwatches Using Active Acoustic Sensing},
+            author = {Mahmud, Saif and Mahmoodi, Kian and Lee, Chi-Jung and Guimbretiere, Francois and Zhang, Cheng},
+            year = {2024},
+            eprint = {2411.08217},
+            archivePrefix = {arXiv},
+            url = {https://arxiv.org/abs/2411.08217}
+          }
+
+projects:
+  - title: Serving LLMs with high-bandwidth flash
+    category: Research projects
+    slug: high-bandwidth-flash-for-llms
+    text: |
+      I extended LLMServingSim to study [three ways to combine](/images/work/hbf-packages.svg) high-bandwidth memory (HBM) and high-bandwidth flash (HBF), replaying a coding agent’s request trace across 18 memory configurations.
+
+      HBF reduced the number of accelerators needed per replica, allowing finer-grained allocation across models. I observed that running more replicas with HBF increased throughput for large models such as [Kimi K3](/images/work/hbf-throughput.svg), particularly at low interactivity. At high interactivity, each replica required more bandwidth, and all-HBM designs delivered slightly higher throughput.
+    figures:
+      - image: hbf-packages.svg
+        name: Flash connections
+        width: 360
+        height: 260
+        alt: "Three package layouts show HBF replacing some HBM stacks, occupying the LPDDR interface, or sharing links with HBM."
+        caption: "HBF can replace HBM stacks, use the edge of the package reserved for LPDDR, or share a link with HBM in a daisy chain. Each colored block represents one memory stack or the LPDDR interface."
+      - image: hbf-throughput.svg
+        name: Kimi K3 on eight accelerators
+        width: 360
+        height: 212
+        alt: "Change in Kimi K3 throughput relative to all-HBM designs with the same stack count. At peak, medium interactivity, and high interactivity, respectively, the best HBF designs achieved +24%, +7%, and −4% with eight stacks and +34%, +23%, and −1% with eleven stacks."
+        caption: "Each percentage compares the fastest HBF design at that target with an all-HBM design using the same number of stacks per accelerator. Peak has no interactivity target. Medium and high set progressively higher minimum token rates per user."
+
+  - title: Hybrid search for AI agents
+    category: Research projects
+    text: |
+      I designed a [RISC-V accelerator](/images/work/hybrid-hardware.svg) for hybrid search and modeled it in gem5. The accelerator stores both lexical and vector indexes in high-bandwidth flash. Each core overlaps computation with asynchronous transfers from flash to its local scratchpad.
+
+      Across 423 [filtered and unfiltered queries](/images/work/hybrid-speedup.svg) on 100 billion passages, the simulated system achieved 33× the throughput of an SSD-based CPU cluster while using 96.5% less energy per query.
+    figures:
+      - image: hybrid-hardware.svg
+        name: Search accelerator architecture
+        width: 360
+        height: 260
+        alt: "A host CPU connects over PCIe to a programmable RISC-V accelerator with six HBF stacks and LPDDR6 memory."
+        caption: "The host submits queries over PCIe. RISC-V cores read the text and vector indexes from six HBF stacks and return the top matches. The grid represents a subset of the cores."
+      - image: hybrid-speedup.svg
+        name: Query speedup by filter
+        width: 360
+        height: 260
+        alt: "Projected speedup over CPU servers with SSDs is 15.1× when at most 0.1% of passages match, 11.8× when more match, and 81.8× without a filter."
+        caption: "Speedup is the ratio of mean query times on the CPU and accelerator systems, excluding queueing. The percentages show how many passages match the keyword or phrase filter."
+
+  - title: A shared interface for HBM and HBF
+    category: Research projects
+    slug: unified-hbm-hbf-interface
+    text: |
+      I designed a protocol that lets an accelerator access flash through a standard HBM4 controller. The accelerator reads and writes [queues in SRAM](/images/work/hbm-flash-interface.svg) on the flash stack’s base die. Designers can choose the mix of HBM and HBF at packaging time.
+
+      In simulations of Llama 3.1 8B attention, the interface delivered 98.9–99.9% of the performance of an idealized UCIe link. [IEEE CAL paper](https://doi.org/10.1109/LCA.2026.3761083)
+    figures:
+      - image: hbm-flash-interface.svg
+        width: 360
+        height: 242
+        alt: "A standard HBM4 controller sends requests over channel 0 and reads completion notices on the same channel. Channels 1 through 31 carry data between the accelerator and SRAM on the flash stack’s base die."
+        caption: "A flash read uses standard HBM4 commands. The accelerator can read each 4 KB page as soon as it arrives in SRAM."
+
+  - title: Thermal feasibility of PAC-HBM
+    category: Research projects
+    text: |
+      I used HotSpot to model PAC-HBM, which connects neighboring memory stacks so accelerators can share them. With 20 °C coolant, the hottest DRAM die reached 80.4 °C, below the 85 °C threshold for more frequent refreshes.
+    figures:
+      - image: pac-hbm.svg
+        width: 340
+        height: 196
+        alt: "Simulated peak temperatures on the bottom DRAM die are 80.4 °C without silicon spacers and 75.1 °C with spacers."
+        caption: "Silicon spacers reduce the peak DRAM temperature by 5.3 °C."
+
+  - title: Scaling coding agents on EdgeBench
+    category: Class projects
+    slug: coding-agents-on-edgebench
+    text: |
+      I tested three models on six EdgeBench tasks with [context windows of 64K and 180K tokens](/images/work/edgebench-context.svg). The larger window reduced context compactions by 79% but raised estimated inference costs by 18–62%. Task scores did not consistently improve, suggesting that a larger context window is not always needed.
+
+      I also compared several ways to coordinate teams of coding agents, including a peer mode I added to Codex. Across four tasks, [eight peers](/images/work/edgebench-teams.svg) averaged 47.5 points, compared with 38.7 for a lead with seven helpers and 35.1 for a single agent.
+    figures:
+      - image: edgebench-context.svg
+        name: Context length and task performance
+        width: 380
+        height: 256
+        alt: "Increasing context from 64K to 180K tokens reduced compactions from 118 to 22 for GLM-4.7 Flash, 33 to 6 for GLM-4.7, and 75 to 19 for Kimi K3. Median score changes were +1.2, −0.1, and −0.6 points. Estimated costs rose by 19%, 62%, and 18%, respectively."
+        caption: "Bars show total compactions across six EdgeBench tasks. Score is the median change in points across paired runs. Cost is the change in mean estimated inference cost per task. Both changes are relative to the 64K window."
+      - image: edgebench-teams.svg
+        name: Multi-agent coordination with Inkling 2 Mini
+        width: 360
+        height: 238
+        alt: "Mean EdgeBench scores with Inkling 2 Mini for four and eight agents, respectively. Lead and helpers scored 39.6 and 38.7, Terra scored 41.9 and 49.5, CORAL scored 33.7 and 41.0, and Codex peers scored 43.1 and 47.5. A single Codex agent scored 35.1."
+        caption: "Mean scores across four EdgeBench tasks with Inkling 2 Mini. Team size includes the lead or coordinator, when present."
+
+  - title: A superscalar RISC-V processor
+    category: Class projects
+    slug: a-dual-issue-risc-v-processor
+    text: |
+      I designed a five-stage, in-order TinyRV2 core with dual issue and asymmetric execution pipelines. The [issue logic](/images/work/tiny-rv-issue.svg) supported slot swapping at decode and tracked instruction age for writeback arbitration and branch recovery.
+
+      At [block-level tape-in](/images/work/dual-issue.png), the core met the same 10 ns clock target as the single-issue baseline. Dual issue yielded a [1.34× average speedup](/images/work/tiny-rv-performance.svg) across 12 benchmarks, including 1.87× on ChaCha20.
+    figures:
+      - image: tiny-rv-performance.svg
+        name: Speedup and energy efficiency
+        width: 680
+        height: 522
+        alt: "Energy efficiency versus speedup for 12 benchmarks, each normalized to its single-issue result."
+        caption: "Each point is a benchmark. Points above the dashed horizontal line use less energy than the single-issue design."
+      - image: dual-issue.png
+        name: Dual-issue layout
+        alt: "Physical layout of the dual-issue TinyRV2 processor"
+        caption: "The dual-issue layout after place and route. Red marks the register file and cyan marks the control logic."
+      - image: tiny-rv-issue.svg
+        name: Slot swapping and a load-use stall
+        width: 956
+        height: 674
+        alt: "The multiply and XOR swap slots in the second pair. In the final pair, the load advances through X0 and M0 while the dependent add waits in D1. M0 forwards x5 to D1 in cycle 7."
+        caption: "The multiply and XOR swap slots. In the final pair, the load issues from D0 while the add waits in D1. The add issues in cycle 7 when M0 forwards x5 to D1."
+
+  - title: Custom chip design and testing
+    category: Class projects
+    slug: two-tape-outs-in-tsmc-180-nm
+    text: |
+      Our team designed and taped out two chips in TSMC’s 180 nm process. For the first, we customized an RTL-to-GDS flow and designed a library of 13 standard cells to implement a [four-bit restoring divider](/images/work/divider.png) and a [carry-save multiplier](/images/work/tinyflow-multiplier.png).
+
+      For the second chip, we built a [multiplication accelerator](/images/work/realm-test-board.jpg) based on the REALM algorithm and exposed its operand and result registers over SPI.
+
+      Both chips passed post-silicon verification. The accelerator met its 100 MHz target at 1.8 V. [Final report (PDF)](/files/asic-final-report.pdf)
+    figures:
+      - image: accelerator.jpg
+        name: REALM die and bond wires
+        width: 3264
+        height: 1840
+        alt: "Micrograph of the REALM accelerator and the wires connecting the die to its package"
+        caption: "Bond wires connect the pad ring on the 1 mm × 1 mm REALM die to the package."
+      - image: divider.png
+        name: Four-bit divider layout
+        alt: "Routed four-bit divider in KLayout"
+        caption: "The divider uses 201 gates from six standard cell types in a 100 µm × 100 µm block."
+      - image: tinyflow-multiplier.png
+        name: Four-bit multiplier layout
+        alt: "Routed four-bit carry-save multiplier in KLayout"
+        caption: "The four-bit carry-save multiplier occupies a second block on the shared die."
+      - image: tinyflow-chip.png
+        name: Shared die layout
+        alt: "Layout of the shared die with 25 blocks"
+        caption: "The shared die contains 25 designs. The divider sits in the second column of the fourth row from the top."
+      - image: tinyflow-die.jpg
+        name: Shared die and bond wires
+        alt: "Micrograph of the shared die and its bond wires"
+        caption: "Five selection inputs determine which of the 25 blocks drives the output pins."
+      - image: realm-layout.png
+        name: REALM layout
+        alt: "Physical layout of the REALM accelerator"
+        caption: "The routed REALM accelerator core, pad ring, and corner artwork on the dedicated die."
+      - image: realm-micrograph.jpg
+        name: Upper metal under the microscope
+        alt: "Close-up of the accelerator under the microscope"
+        caption: "A closer look at the parallel traces visible across the center of the die."
+      - image: realm-package.jpg
+        name: REALM in its package
+        alt: "The accelerator inside its ceramic package"
+        caption: "A wider view of the die, wire bonds, and package traces."
+      - image: realm-test-board.jpg
+        name: REALM test board
+        alt: "Close-up of the packaged REALM accelerator on the breadboard with its clock connections"
+        caption: "The test board sends operands to the accelerator and reads the product over SPI."
+      - image: realm-shmoo.svg
+        name: Shmoo plot before and after decoupling
+        alt: "Shmoo plots before and after adding decoupling capacitors to the REALM test board"
+        caption: "Each sweep covers 162 voltage and frequency combinations. Adding decoupling capacitors eliminates all 20 partial failures. At 1 MHz, every test still fails at every voltage."
+
+honors:
+  - title: NSF Graduate Research Fellowship
+    year: 2026
+  - title: Robert F. Smith Graduate Fellowship, Cornell University
+    year: 2026
+  - title: ISCA 2026 Student Travel Grant
+    year: 2026
+  - title: CRA Outstanding Undergraduate Researcher, Honorable Mention
+    year: 2025
+    url: https://cra.org/about/awards/outstanding-undergraduate-researcher-award/
+  - title: Cornell Engineering Undergraduate Research Grant
+    year: 2025
+  - title: "Research Experiences for Undergraduates, Intelligent Wearables with Acoustic Sensing"
+    year: 2024

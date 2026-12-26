@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+  <title id="title">Projected query speedup over CPU servers with SSDs</title>
+  <desc id="desc">For 100 billion passages, mean query times fall from 25.3 to 1.67 ms when at most 0.1% of passages match, from 85.4 to 7.25 ms when more match, and from 184 to 2.25 ms without a filter. Speedups are 15.1, 11.8 and 81.8 times, respectively.</desc>
+  <style>
+    :root { color-scheme:light dark; --ink:#30312e; --muted:#5f615b; --rule:#cfcec7; --teal:#376969 }
+    @media (prefers-color-scheme:dark) {
+      :root { --ink:#e1dfd8; --muted:#b6b5ae; --rule:#494c4a; --teal:#8bbaba }
+    }
+    text { font:14px 'Helvetica Neue',Arial,sans-serif; fill:var(--ink); font-variant-numeric:tabular-nums }
+    .strong { font-size:15px; font-weight:600 }
+    .note { fill:var(--muted); font-size:13px }
+    rect { fill:var(--teal) }
+  </style>
+  <text x="3" y="17" class="strong">Projected query speedup</text>
+  <text x="357" y="17" class="note" text-anchor="end">100B passages</text>
+  <text x="3" y="40" class="note">Mean query time, CPU + SSD → accelerator</text>
+  <path d="M3 54H357 M3 124H357 M3 194H357" stroke="var(--rule)"/>
+  <!-- Linear scale, 3.6 units per 1×. Ratios use mean latency excluding queueing. -->
+  <g transform="translate(3 77)">
+    <text>≤0.1% of passages match</text>
+    <text x="354" text-anchor="end">25.3 → 1.67 ms</text>
+    <rect y="12" width="54.54" height="17"/>
+    <text x="63" y="26" class="strong">15.1×</text>
+  </g>
+  <g transform="translate(3 147)">
+    <text>&gt;0.1% of passages match</text>
+    <text x="354" text-anchor="end">85.4 → 7.25 ms</text>
+    <rect y="12" width="42.41" height="17"/>
+    <text x="51" y="26" class="strong">11.8×</text>
+  </g>
+  <g transform="translate(3 217)">
+    <text>No filter</text>
+    <text x="354" text-anchor="end">184 → 2.25 ms</text>
+    <rect y="12" width="294.4" height="17"/>
+    <text x="303" y="26" class="strong">81.8×</text>
+  </g>
+</svg>

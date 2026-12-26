@@ -1,0 +1,70 @@
+---
+layout: profile
+permalink: /projects/
+title: Projects
+description: "Kian Mahmoodi’s work on LLM inference, hybrid search, HBM and flash interfaces, thermal modeling, coding agents, RISC-V processors, and custom chips."
+---
+<h1 class="page-title">{{ page.title }}</h1>
+{% assign groups = site.data.research.projects | group_by: "category" %}
+{% for group in groups %}
+<section class="project-group" aria-labelledby="{{ group.name | slugify }}">
+  <h2 id="{{ group.name | slugify }}">{{ group.name | escape }}</h2>
+  {% for project in group.items %}
+    {% assign lead_project = false %}
+    {% if forloop.first and forloop.parentloop.first %}{% assign lead_project = true %}{% endif %}
+    <article class="project" id="{{ project.slug | default: project.title | slugify }}">
+      <div class="project-text">
+        <h3>{{ project.title | escape }}</h3>
+        {{ project.text | markdownify }}
+      </div>
+      {% assign count = project.figures.size %}
+      <figure class="gallery" aria-label="{{ project.title | escape }} figures">
+        <div class="gallery-frames">
+          {% for item in project.figures %}
+          {% assign path = item.image | prepend: '/images/work/' | relative_url %}
+          {% assign thumb = path %}
+          {% unless item.image contains '.svg' %}
+            {% assign thumb = item.image | prepend: '/images/work/thumbs/' | append: '.webp' | relative_url %}
+          {% endunless %}
+          <a class="figure" href="{{ path }}" data-thumb="{{ thumb }}" data-caption="{{ item.caption | escape }}" data-name="{{ item.name | escape }}">
+            <img src="{% if forloop.first %}{{ path }}{% else %}{{ thumb }}{% endif %}" alt="{{ item.alt | escape }}"{% if item.width %} width="{{ item.width }}" height="{{ item.height }}"{% endif %}{% unless forloop.first and lead_project %} loading="lazy"{% endunless %}>
+          </a>
+          {% endfor %}
+        </div>
+        {% if count > 1 %}
+        <figcaption class="gallery-controls" hidden>
+          <span class="inline-name"></span>
+          <span class="gallery-tools">
+            <button class="step backward" type="button" aria-label="Previous figure"></button>
+            <span class="inline-count" aria-live="polite" aria-atomic="true"></span>
+            <button class="step forward" type="button" aria-label="Next figure"></button>
+            <button class="gallery-open" type="button" aria-haspopup="dialog">View larger <span aria-hidden="true">↗</span></button>
+          </span>
+        </figcaption>
+        {% else %}
+        <figcaption>{{ project.figures.first.caption | escape }}</figcaption>
+        {% endif %}
+      </figure>
+    </article>
+  {% endfor %}
+</section>
+{% endfor %}
+
+<dialog class="viewer" aria-labelledby="viewer-heading">
+  <header>
+    <h2 id="viewer-heading"></h2>
+    <button type="button" class="viewer-zoom">Zoom in</button>
+    <button type="button" class="close-viewer" aria-label="Close gallery" autofocus>×</button>
+  </header>
+  <div class="viewer-stage">
+    <button type="button" aria-label="Previous figure" class="prev">‹</button>
+    <div class="viewer-image" tabindex="0"><img alt=""></div>
+    <button type="button" aria-label="Next figure" class="next">›</button>
+  </div>
+  <div class="viewer-meta" aria-live="polite" aria-atomic="true">
+    <span class="viewer-position"></span>
+    <p></p>
+  </div>
+  <div class="viewer-index" role="group" aria-label="Choose a figure"></div>
+</dialog>
+<script src="{{ '/assets/js/projects.js' | relative_url }}" defer></script>

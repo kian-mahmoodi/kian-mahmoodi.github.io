@@ -1,18 +1,22 @@
 ---
-layout: archive
-title: "CV"
+layout: profile
+title: Curriculum vitae
+description: "Kian Mahmoodi’s curriculum vitae."
 permalink: /cv/
-author_profile: true
 redirect_from:
   - /resume
 ---
 
-<div style="margin-bottom: 1.5em;">
-  <a href="/files/CV_kian-mahmoodi.pdf" download style="display: inline-block; padding: 0.6em 1.2em; background-color: #494e52; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 500; transition: background-color 0.2s;">
-    <i class="fas fa-download" style="margin-right: 0.5em;"></i>Download PDF
-  </a>
-</div>
+{% assign cv = '/files/CV_kian-mahmoodi.pdf' | relative_url %}
+<header class="page-title cv-heading">
+  <h1>{{ page.title }}</h1>
+  <div class="cv-links">
+    <a href="{{ cv }}">Open PDF <span aria-hidden="true">↗</span></a>
+    <a href="{{ cv }}" download="Kian-Mahmoodi-CV.pdf">Download PDF</a>
+  </div>
+</header>
 
-<div style="border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-  <iframe src="/files/CV_kian-mahmoodi.pdf" width="100%" height="800px" style="border: none; display: block;"></iframe>
-</div>
+<!-- Regenerate after updating the PDF with pdftocairo -svg files/CV_kian-mahmoodi.pdf images/cv-preview.svg -->
+<a class="cv-document" href="{{ cv }}">
+  <img src="{{ '/images/cv-preview.svg' | relative_url }}" alt="Open Kian Mahmoodi’s one-page CV as a PDF" width="612" height="792">
+</a>

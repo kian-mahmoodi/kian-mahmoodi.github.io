@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 674" role="img" aria-labelledby="title desc">
+  <title id="title">Dual issue with a load-use stall</title>
+  <desc id="desc">The multiply and XOR swap slots in the second pair. The load issues from D0 in cycle 5 while the dependent add waits in D1. In cycle 7, M0 forwards x5 to D1 and the add issues.</desc>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper:#fcfbf8; --ink:#2b302e; --muted:#61645f; --rule:#d5d6ce; --cell:#efefea;
+      --teal:#256462; --pale:#dfedeb; --red:#a34031; --pink:#f4e2dc; --on-accent:#fff;
+      --hazard:#875008; --held:#f8e8c4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper:#191b1c; --ink:#e1dfd8; --muted:#b6b5ae; --rule:#454743; --cell:#2b2e2e;
+        --teal:#8bbaba; --pale:#203939; --red:#ea9988; --pink:#402926; --on-accent:#152020;
+        --hazard:#f0bc68; --held:#45341c;
+      }
+    }
+    text {font:21px Menlo,Consolas,monospace; fill:var(--ink)}
+    .title {font:600 29px "Helvetica Neue",Arial,sans-serif}
+    .header {font:500 22px "Helvetica Neue",Arial,sans-serif; fill:var(--muted)}
+    .cycles {text-anchor:middle; fill:var(--muted)}
+    .stages {text-anchor:middle; fill:var(--cell)}
+    .xor {fill:var(--pale); --ink:var(--teal)}
+    .mul {fill:var(--pink); --ink:var(--red); --execute:var(--red)}
+    .execute {fill:var(--execute,var(--teal))}
+    .execute text {fill:var(--on-accent)}
+    .hazard {fill:var(--hazard); font-weight:700}
+    .stall {font:600 21px "Helvetica Neue",Arial,sans-serif; fill:var(--hazard)}
+  </style>
+  <defs>
+    <rect id="cell" x="-21" y="-19" width="42" height="38" rx="4"/>
+    <g id="lane0">
+      <g class="execute"><use href="#cell"/><text y="7">X0</text></g>
+      <use href="#cell" x="74"/><use href="#cell" x="148"/>
+      <text x="74" y="7">M0<tspan x="148">W0</tspan></text>
+    </g>
+    <g id="lane1">
+      <g class="execute"><use href="#cell"/><text y="7">X1</text></g>
+      <use href="#cell" x="74"/><use href="#cell" x="148"/>
+      <text x="74" y="7">M1<tspan x="148">W1</tspan></text>
+    </g>
+    <g id="direct">
+      <use href="#cell"/><use href="#cell" x="74"/>
+      <use href="#cell" y="47"/><use href="#cell" x="74" y="47"/>
+      <text y="7">F0<tspan x="74">D0</tspan></text>
+      <text y="54">F1<tspan x="74">D1</tspan></text>
+      <use href="#lane0" x="148"/>
+      <use href="#lane1" x="148" y="47"/>
+    </g>
+  </defs>
+  <rect width="956" height="674" fill="var(--paper)"/>
+  <text class="title" x="14" y="41">Dual issue with a load-use stall</text>
+  <text class="header" x="14" y="94">Instruction</text>
+  <text class="cycles" y="94"><tspan x="254">C1</tspan><tspan x="328">C2</tspan><tspan x="402">C3</tspan><tspan x="476">C4</tspan><tspan x="550">C5</tspan><tspan x="624">C6</tspan><tspan x="698">C7</tspan><tspan x="772">C8</tspan><tspan x="846">C9</tspan><tspan x="920">C10</tspan></text>
+  <path stroke="var(--rule)" stroke-width="1.5" d="M14 110H942 M14 223H942 M14 336H942 M14 449H942 M14 658H942"/>
+
+  <!-- TinyRV2 RTL trace. C1 starts at the first fetch after register initialization. -->
+  <text x="14" y="153">add<tspan x="80">x3,x1,x2</tspan></text>
+  <text x="14" y="200">sub<tspan x="80">x4,x1,x2</tspan></text>
+  <g class="mul"><text x="14" y="266">mul<tspan x="80">x8,x1,x2</tspan></text></g>
+  <g class="xor"><text x="14" y="313">xor<tspan x="80">x9,x1,x2</tspan></text></g>
+  <text x="14" y="379">and<tspan x="80">x11,x1,x2</tspan></text>
+  <text x="14" y="426">slli<tspan x="80">x7,x2,1</tspan></text>
+  <text x="14" y="501">lw<tspan class="hazard" x="80">x5</tspan>,0(x10)</text>
+  <text x="14" y="585">add<tspan x="80">x6,</tspan><tspan class="hazard">x5</tspan>,x1</text>
+
+  <g class="stages">
+    <use href="#direct" x="254" y="146"/>
+
+    <!-- Only the second pair changes lanes. -->
+    <g transform="translate(328 259)">
+      <g class="mul">
+        <use href="#cell"/><use href="#cell" x="74"/>
+        <text y="7">F0<tspan x="74">D0</tspan></text>
+        <use href="#lane1" x="148" y="47"/>
+      </g>
+      <g class="xor">
+        <use href="#cell" y="47"/><use href="#cell" x="74" y="47"/>
+        <text y="54">F1<tspan x="74">D1</tspan></text>
+        <use href="#lane0" x="148"/>
+      </g>
+      <path fill="none" stroke="var(--teal)" stroke-width="3" d="M97 47C108 47 114 0 121 0"/>
+      <path fill="var(--teal)" d="M125 0l-7 -5v10Z"/>
+      <path fill="none" stroke="var(--paper)" stroke-width="8" d="M97 0C108 0 114 47 121 47"/>
+      <path fill="none" stroke="var(--red)" stroke-width="3" d="M97 0C108 0 114 47 121 47"/>
+      <path fill="var(--red)" d="M125 47l-7 -5v10Z"/>
+    </g>
+    <use href="#direct" x="402" y="372"/>
+
+    <!-- C5 issues the load alone. D1 waits for x5, then issues in C7. -->
+    <use href="#cell" x="476" y="494"/><use href="#cell" x="550" y="494"/>
+    <text x="476" y="501">F0<tspan x="550">D0</tspan></text>
+    <use href="#lane0" x="624" y="494"/>
+
+    <use href="#cell" x="476" y="578"/>
+    <text x="476" y="585">F1</text>
+    <g fill="var(--held)">
+      <use href="#cell" x="550" y="578"/><use href="#cell" x="624" y="578"/>
+      <text class="hazard" x="550" y="585">D1<tspan x="624">D1</tspan></text>
+      <path d="M529 604v6h116v-6" fill="none" stroke="var(--hazard)" stroke-width="1.8"/>
+      <text class="stall" x="587" y="637">Stall</text>
+    </g>
+    <use href="#cell" x="698" y="578"/>
+    <text x="698" y="585">D1</text>
+    <use href="#lane1" x="772" y="578"/>
+  </g>
+  <!-- The vertical arrow is data forwarding, independent of the slot swap. -->
+  <path stroke="var(--hazard)" stroke-width="3" d="M698 516V550"/>
+  <path fill="var(--hazard)" d="M698 557l-7 -11h14Z"/>
+  <text class="hazard" x="711" y="543">x5</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+  <title id="title">Hybrid search accelerator</title>
+  <desc id="desc">A host CPU communicates over PCIe with programmable RISC-V cores. Six high-bandwidth flash stacks store the search indexes. The cores also access LPDDR6. The diagram is schematic.</desc>
+  <style>
+    :root { color-scheme:light dark; --ink:#30312e; --muted:#5f615b; --rule:#cfcec7; --page:#fcfbf8; --teal:#376969; --red:#a14031; --gold:#8c6824; --band:#efece5 }
+    @media (prefers-color-scheme:dark) {
+      :root { --ink:#e1dfd8; --muted:#b6b5ae; --rule:#494c4a; --page:#191b1c; --teal:#8bbaba; --red:#e58b76; --gold:#dbbd80; --band:#292c2d }
+    }
+    text { font:14px 'Helvetica Neue',Arial,sans-serif; fill:var(--ink); font-variant-numeric:tabular-nums }
+    .strong { font-size:15px; font-weight:600 }
+    .minor { fill:var(--muted); font-size:13px }
+    .key { fill:var(--muted); font-weight:500; font-size:13px }
+    .number { font-size:15px; font-weight:600 }
+    .inverse { font-size:14px; font-weight:600; fill:var(--page) }
+    .block { font-size:12px; font-weight:600; fill:var(--page) }
+    .teal { fill:var(--teal) }
+    .red { fill:var(--red) }
+  </style>
+  <text x="180" y="17" text-anchor="middle" class="strong">Host CPU</text>
+  <path d="M180 26V53 M175 47L180 53 185 47" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <text x="192" y="43" text-anchor="start" class="minor">PCIe</text>
+  <rect x="70" y="59" width="220" height="149" rx="2" fill="var(--band)"/>
+  <text x="180" y="81" text-anchor="middle" class="strong">Programmable RISC-V cores</text>
+  <rect x="88" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="106.8" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="125.6" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="144.4" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="163.2" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="182" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="200.8" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="219.6" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="238.4" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="257.2" y="94" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="88" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="106.8" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="125.6" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="144.4" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="163.2" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="182" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="200.8" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="219.6" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="238.4" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="257.2" y="114" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="88" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="106.8" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="125.6" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="144.4" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="163.2" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="182" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="200.8" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="219.6" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="238.4" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="257.2" y="134" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="88" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="106.8" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="125.6" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="144.4" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="163.2" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="182" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="200.8" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="219.6" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="238.4" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <rect x="257.2" y="154" width="15" height="15" rx="1" fill="var(--teal)"/>
+  <text x="180" y="192" text-anchor="middle" class="key">On-chip network</text>
+  <rect x="2" y="59" width="53" height="45" rx="2" fill="var(--red)"/>
+  <text x="28.5" y="86" text-anchor="middle" class="inverse">HBF</text>
+  <path d="M55 81h15" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="2" y="111" width="53" height="45" rx="2" fill="var(--red)"/>
+  <text x="28.5" y="138" text-anchor="middle" class="inverse">HBF</text>
+  <path d="M55 133h15" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="2" y="163" width="53" height="45" rx="2" fill="var(--red)"/>
+  <text x="28.5" y="190" text-anchor="middle" class="inverse">HBF</text>
+  <path d="M55 185h15" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="305" y="59" width="53" height="45" rx="2" fill="var(--red)"/>
+  <text x="331.5" y="86" text-anchor="middle" class="inverse">HBF</text>
+  <path d="M290 81h15" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="305" y="111" width="53" height="45" rx="2" fill="var(--red)"/>
+  <text x="331.5" y="138" text-anchor="middle" class="inverse">HBF</text>
+  <path d="M290 133h15" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="305" y="163" width="53" height="45" rx="2" fill="var(--red)"/>
+  <text x="331.5" y="190" text-anchor="middle" class="inverse">HBF</text>
+  <path d="M290 185h15" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <path d="M180 208V222" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="70" y="222" width="220" height="33" rx="2" fill="var(--band)"/>
+  <text x="180" y="244" text-anchor="middle" class="strong">LPDDR6</text>
+</svg>

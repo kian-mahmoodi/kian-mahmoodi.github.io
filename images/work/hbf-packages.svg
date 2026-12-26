@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to attach flash</title>
+  <desc id="desc">The first design replaces some HBM stacks. The second uses the package edge otherwise reserved for LPDDR. The third places HBF behind HBM and shares its link.</desc>
+  <style>
+    :root { color-scheme:light dark; --ink:#30312e; --muted:#5f615b; --rule:#cfcec7; --page:#fcfbf8; --teal:#376969; --red:#a14031; --gold:#8c6824; --band:#efece5 }
+    @media (prefers-color-scheme:dark) {
+      :root { --ink:#e1dfd8; --muted:#b6b5ae; --rule:#494c4a; --page:#191b1c; --teal:#8bbaba; --red:#e58b76; --gold:#dbbd80; --band:#292c2d }
+    }
+    text { font:14px 'Helvetica Neue',Arial,sans-serif; fill:var(--ink); font-variant-numeric:tabular-nums }
+    .strong { font-size:15px; font-weight:600 }
+    .minor { fill:var(--muted); font-size:13px }
+    .key { fill:var(--muted); font-weight:500; font-size:13px }
+    .number { font-size:15px; font-weight:600 }
+    .inverse { font-size:14px; font-weight:600; fill:var(--page) }
+    .block { font-size:12px; font-weight:600; fill:var(--page) }
+    .teal { fill:var(--teal) }
+    .red { fill:var(--red) }
+  </style>
+  <rect x="3" y="4" width="11" height="11" rx="1" fill="var(--teal)"/>
+  <text x="20" y="14" text-anchor="start" class="key">HBM</text>
+  <rect x="82" y="4" width="11" height="11" rx="1" fill="var(--red)"/>
+  <text x="99" y="14" text-anchor="start" class="key">HBF</text>
+  <rect x="157" y="4" width="11" height="11" rx="1" fill="var(--gold)"/>
+  <text x="174" y="14" text-anchor="start" class="key">LPDDR link</text>
+  <text x="357" y="14" text-anchor="end" class="minor">Top view</text>
+  <path d="M2 26H358 M2 100H358 M2 174H358" fill="none" stroke="var(--rule)" stroke-width="1"/>
+  <text x="3" y="60" text-anchor="start" class="strong">Replace HBM</text>
+  <text x="3" y="79" text-anchor="start" class="minor">5 HBM + 3 HBF</text>
+  <rect x="211" y="51" width="141" height="24" rx="0" fill="var(--band)"/>
+  <text x="281.5" y="68" text-anchor="middle" class="key">Compute</text>
+  <rect x="195" y="51" width="11" height="24" rx="1" fill="var(--gold)"/>
+  <rect x="211" y="36" width="33" height="12" rx="1" fill="var(--red)"/>
+  <rect x="211" y="78" width="33" height="12" rx="1" fill="var(--red)"/>
+  <rect x="247" y="36" width="33" height="12" rx="1" fill="var(--red)"/>
+  <rect x="247" y="78" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="283" y="36" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="283" y="78" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="319" y="36" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="319" y="78" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <text x="3" y="134" text-anchor="start" class="strong">Replace LPDDR</text>
+  <text x="3" y="153" text-anchor="start" class="minor">8 HBM + 3 HBF</text>
+  <rect x="211" y="125" width="141" height="24" rx="0" fill="var(--band)"/>
+  <text x="281.5" y="142" text-anchor="middle" class="key">Compute</text>
+  <rect x="184" y="109" width="23" height="16" rx="1" fill="var(--red)"/>
+  <rect x="184" y="129" width="23" height="16" rx="1" fill="var(--red)"/>
+  <rect x="184" y="149" width="23" height="16" rx="1" fill="var(--red)"/>
+  <rect x="211" y="110" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="211" y="152" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="247" y="110" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="247" y="152" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="283" y="110" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="283" y="152" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="319" y="110" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <rect x="319" y="152" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <text x="3" y="214" text-anchor="start" class="strong">Daisy chain</text>
+  <text x="3" y="233" text-anchor="start" class="minor">8 HBM + 8 HBF</text>
+  <rect x="211" y="205" width="141" height="24" rx="0" fill="var(--band)"/>
+  <text x="281.5" y="222" text-anchor="middle" class="key">Compute</text>
+  <rect x="195" y="205" width="11" height="24" rx="1" fill="var(--gold)"/>
+  <rect x="211" y="190" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <path d="M227.5 190v-4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="211" y="177" width="33" height="10" rx="1" fill="var(--red)"/>
+  <rect x="211" y="232" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <path d="M227.5 244v4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="211" y="247" width="33" height="10" rx="1" fill="var(--red)"/>
+  <rect x="247" y="190" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <path d="M263.5 190v-4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="247" y="177" width="33" height="10" rx="1" fill="var(--red)"/>
+  <rect x="247" y="232" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <path d="M263.5 244v4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="247" y="247" width="33" height="10" rx="1" fill="var(--red)"/>
+  <rect x="283" y="190" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <path d="M299.5 190v-4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="283" y="177" width="33" height="10" rx="1" fill="var(--red)"/>
+  <rect x="283" y="232" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <path d="M299.5 244v4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="283" y="247" width="33" height="10" rx="1" fill="var(--red)"/>
+  <rect x="319" y="190" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <path d="M335.5 190v-4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="319" y="177" width="33" height="10" rx="1" fill="var(--red)"/>
+  <rect x="319" y="232" width="33" height="12" rx="1" fill="var(--teal)"/>
+  <path d="M335.5 244v4" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+  <rect x="319" y="247" width="33" height="10" rx="1" fill="var(--red)"/>
+</svg>

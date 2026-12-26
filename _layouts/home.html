@@ -1,0 +1,110 @@
+---
+layout: profile
+---
+{% assign author = site.author %}
+{% assign work = site.data.research %}
+<section id="about" aria-labelledby="name">
+  <div class="portrait">
+    <img src="{{ author.avatar | prepend: '/images/' | relative_url }}" alt="{{ author.name }}" width="476" height="476" fetchpriority="high">
+  </div>
+  <div class="intro">
+    <h1 id="name">{{ author.name }}</h1>
+    <div class="bio">{{ content }}</div>
+    <div class="profiles">
+      <a href="mailto:{{ author.email | replace: ' [AT] ', '@' | replace: ' [DOT] ', '.' }}">{{ author.email | replace: ' [AT] ', ' [at] ' | replace: ' [DOT] ', '.' }}</a>
+      <a href="{{ author.googlescholar | escape }}">Google Scholar</a>
+      <a href="https://github.com/{{ author.github }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ author.linkedin }}/">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="news">
+  <h2>News</h2>
+  <div class="news-list">
+    {% for year in work.news %}
+    <div class="year">
+      <h3>{{ year.year }}</h3>
+      <ul>
+        {% for item in year.items %}
+        <li>{{ item | markdownify }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="row" id="publications">
+  <h2>Publications</h2>
+  <div class="publication-list">
+    {% for group in work.publications %}
+    <div class="group{% if group.compact %} earlier-work{% endif %}" role="group" aria-label="{{ group.area | escape }}">
+      {% if group.compact %}<h3>{{ group.area | escape }}</h3>{% endif %}
+      {% for paper in group.papers %}
+      {% capture reference %}
+      <article class="paper">
+        {% if paper.doi %}{% assign url = paper.doi | prepend: 'https://doi.org/' %}
+        {% else %}{% assign url = paper.arxiv | prepend: 'https://arxiv.org/abs/' %}{% endif %}
+        {% if group.compact %}
+        <h4><a href="{{ url }}">{{ paper.title | escape }}</a></h4>
+        {% else %}
+        <h3><a href="{{ url }}">{{ paper.title | escape }}</a></h3>
+        {% endif %}
+        <p class="authors">
+          {%- for name in paper.authors -%}
+            {%- if name == author.name -%}<strong>{{ name }}</strong>{%- else -%}{{ name }}{%- endif -%}
+            {%- if paper.equal and forloop.index <= paper.equal -%}<sup>*</sup>{%- endif -%}
+            {%- unless forloop.last -%}, {% endunless -%}
+          {%- endfor -%}
+          {% if paper.equal %}<span class="note">* Equal contribution</span>{% endif %}
+        </p>
+        <div class="paper-actions">
+          <span class="venue"><em>{{ paper.venue }}</em>, {{ paper.year }}</span>
+          {% if paper.doi %}<a href="{{ url }}">DOI</a>{% endif %}
+          {% if paper.arxiv %}<a href="https://arxiv.org/abs/{{ paper.arxiv }}">arXiv</a>
+          <a href="https://arxiv.org/pdf/{{ paper.arxiv }}">PDF</a>{% endif %}
+          <details class="citation">
+            <summary aria-label="BibTeX for {{ paper.title | escape }}">BibTeX</summary>
+            <div class="bib">
+              <pre><code>{{ paper.bibtex | escape }}</code></pre>
+              <button class="copy" hidden type="button" aria-live="polite">Copy BibTeX</button>
+            </div>
+          </details>
+        </div>
+      </article>
+      {% endcapture %}
+      {% if group.compact %}
+      <details class="earlier-paper">
+        <summary>
+          <span class="short-title">{{ paper.short_title | escape }}</span>
+          <span class="topic">{{ paper.topic | escape }}</span>
+          <span class="short-venue">{{ paper.short_venue | escape }} {{ paper.year }}</span>
+        </summary>
+        {{ reference }}
+      </details>
+      {% else %}
+      {{ reference }}
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="honors" class="row">
+  <h2>Honors</h2>
+  <div class="honors">
+    {% assign years = work.honors | group_by: "year" %}
+    {% for year in years %}
+    <div class="year">
+      <h3>{{ year.name }}</h3>
+      <ul>
+        {% for honor in year.items %}
+        <li>{% if honor.url %}<a href="{{ honor.url }}">{{ honor.title }}</a>{% else %}{{ honor.title }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>

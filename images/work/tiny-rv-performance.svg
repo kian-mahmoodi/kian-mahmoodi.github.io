@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 522" role="img" aria-labelledby="title desc">
+  <title id="title">Dual-issue performance and energy efficiency</title>
+  <desc id="desc">Each dot represents one benchmark, relative to the single-issue processor. Higher points use less energy for the same program. Points farther right run faster.</desc>
+  <style>
+    :root { color-scheme: light dark; background: #fcfbf8; --ink: #30312e; --muted: #565952; --rule: #a8a99f; --accent: #a14031; --teal: #376969; --sand: #cc994b; --tint: #f3e6dd; }
+    @media (prefers-color-scheme: dark) {
+      :root { background: #191b1c; --ink: #e1dfd8; --muted: #c0bfb6; --rule: #767974; --accent: #e58b76; --teal: #8bbaba; --sand: #d9b26d; --tint: #3c2c2a; }
+    }
+    text { font: 15px 'Helvetica Neue', Arial, sans-serif; fill: var(--ink); }
+    .value { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .note { font-size: 14px; fill: var(--muted); }
+
+
+    .grid {stroke:var(--rule);stroke-width:1;opacity:.5}
+    .axis {font-size:25px;font-weight:600}
+    .tick,.key {font-size:22px;fill:var(--muted)}
+    .lbl {font-size:22px}
+    .detail {font-size:17px}
+    @media (max-width: 520px) {
+      .detail {display:none}
+      .axis,.lbl {font-size:27px}
+      .tick,.key {font-size:25px}
+      circle {r:9px}
+    }
+  </style>
+  <text x="10" y="27" text-anchor="start" class="axis">Energy efficiency</text>
+  <text x="650" y="500" text-anchor="end" class="axis">Speedup</text>
+  <path class="grid" d="M74.0 52V410"/>
+  <text x="74.0" y="448" text-anchor="middle" class="tick">1×</text>
+  <path class="grid" d="M218.0 52V410"/>
+  <text x="218.0" y="448" text-anchor="middle" class="tick">1.25×</text>
+  <path class="grid" d="M362.0 52V410"/>
+  <text x="362.0" y="448" text-anchor="middle" class="tick">1.5×</text>
+  <path class="grid" d="M506.0 52V410"/>
+  <text x="506.0" y="448" text-anchor="middle" class="tick">1.75×</text>
+  <path class="grid" d="M650.0 52V410"/>
+  <text x="650.0" y="448" text-anchor="middle" class="tick">2×</text>
+  <path class="grid" d="M58 379.0H650"/>
+  <text x="55" y="388.0" text-anchor="end" class="tick">0.8×</text>
+  <path class="grid" d="M58 255.0H650"/>
+  <text x="54" y="264.0" text-anchor="end" class="tick">1×</text>
+  <path class="grid" d="M58 131.0H650"/>
+  <text x="54" y="140.0" text-anchor="end" class="tick">1.2×</text>
+  <path d="M74 52V410M58 255H650" stroke="var(--muted)" stroke-dasharray="7 5" stroke-width="1.55" fill="none"/>
+  <circle cx="74" cy="255" r="6" fill="var(--ink)"/>
+  <text x="74" y="492" text-anchor="start" class="key">Single issue = 1×</text>
+  <circle cx="79.14" cy="372.82" r="8" fill="var(--accent)"><title>depadd: 1.01× performance, 0.81× energy efficiency</title></circle>
+  <text x="73.14" y="406.82" text-anchor="start" class="lbl">Dependent adds</text>
+  <circle cx="583.36" cy="150.35" r="8" fill="var(--teal)"><title>indadd: 1.88× performance, 1.17× energy efficiency</title></circle>
+  <text x="600" y="121" text-anchor="end" class="lbl">Independent adds</text>
+  <circle cx="574.83" cy="225.33" r="8" fill="var(--teal)"><title>chacha20: 1.87× performance, 1.05× energy efficiency</title></circle>
+  <text x="575" y="208" text-anchor="end" class="lbl">ChaCha20</text>
+  <circle cx="318.36" cy="231.12" r="8" fill="var(--teal)"><title>gcd: 1.42× performance, 1.04× energy efficiency</title></circle>
+  <text x="308.36" y="221.12" text-anchor="end" class="detail">gcd</text>
+  <circle cx="192.59" cy="303.07" r="8" fill="var(--accent)"><title>accum: 1.21× performance, 0.92× energy efficiency</title></circle>
+  <text x="192.59" y="331.07" text-anchor="middle" class="detail">accum</text>
+  <circle cx="107.1" cy="357.92" r="8" fill="var(--accent)"><title>cmult: 1.06× performance, 0.83× energy efficiency</title></circle>
+  <text x="121.1" y="363.92" text-anchor="start" class="detail">cmult</text>
+  <circle cx="247.39" cy="301.68" r="8" fill="var(--accent)"><title>mfilt: 1.30× performance, 0.92× energy efficiency</title></circle>
+  <text x="262.39" y="306.68" text-anchor="start" class="detail">mfilt</text>
+  <circle cx="130.83" cy="295.11" r="8" fill="var(--accent)"><title>bsearch: 1.10× performance, 0.94× energy efficiency</title></circle>
+  <text x="115" y="283" text-anchor="end" class="detail">bsearch</text>
+  <circle cx="161.7" cy="254.3" r="8" fill="var(--teal)"><title>sort: 1.15× performance, 1.00× energy efficiency</title></circle>
+  <text x="161.7" y="238.3" text-anchor="middle" class="detail">sort</text>
+  <circle cx="223.5" cy="289.33" r="8" fill="var(--accent)"><title>vvadd: 1.26× performance, 0.94× energy efficiency</title></circle>
+  <text x="209.5" y="279.33" text-anchor="end" class="detail">vvadd</text>
+  <circle cx="274.53" cy="87.38" r="8" fill="var(--teal)"><title>vvadd_opt: 1.35× performance, 1.27× energy efficiency</title></circle>
+  <text x="288" y="77" text-anchor="start" class="lbl">Unrolled vector add</text>
+  <circle cx="327.71" cy="214.02" r="8" fill="var(--teal)"><title>vvadd_sw_pipe: 1.44× performance, 1.07× energy efficiency</title></circle>
+  <text x="333" y="189" text-anchor="start" class="detail">vvadd_sw_pipe</text>
+</svg>

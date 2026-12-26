@@ -1,0 +1,369 @@
+@font-face {
+  font-family: Newsreader;
+  src: url('../fonts/home/newsreader.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('../fonts/home/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  scrollbar-gutter: stable;
+  --page: #fcfbf8;
+  --text: #30312e;
+  --ink: #191c19;
+  --secondary: #696a63;
+  --rule: #dddcd5;
+  --accent: #9b3024;
+  --muted-bg: #f1efe8;
+  --serif: Newsreader, Georgia, serif;
+  --sans: Inter, 'Helvetica Neue', Arial, sans-serif;
+  --mono: Menlo, Consolas, monospace;
+  --margin: 22%;
+  --gutter: 5%;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #191b1c;
+    --ink: #faf7ed;
+    --text: #e1dfd8;
+    --secondary: #b6b5ae;
+    --rule: #414340;
+    --muted-bg: #252727;
+    --accent: #ffa18a;
+  }
+}
+
+* {box-sizing: border-box}
+body, h1, h2, h3, h4, p, ul, pre, figure {margin: 0; padding: 0}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--text);
+  background: var(--page);
+  font: 15.5px/1.58 var(--sans);
+  letter-spacing: -.012em;
+}
+.wrap {width: min(962px, 88%); margin-inline: auto}
+img {display: block; width: 100%; height: auto}
+a, button, summary {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+button {font: inherit; padding: 0; background: none; border: none}
+a:hover, button:hover, summary:hover {text-decoration: underline; text-decoration-thickness: 1px}
+:focus-visible {outline: 2px solid var(--accent); outline-offset: 4px}
+::selection {background: #f3cec3; color: #222}
+.skip {position: absolute; top: -10rem; background: var(--page); padding: .6rem}
+.skip:focus {top: 1rem}
+strong {color: var(--ink); font-weight: 600}
+ul {list-style: none}
+h1, h2, h3, h4 {color: var(--ink); text-wrap: pretty}
+h1, h2 {
+  font: 500 33px/1.08 var(--serif);
+  letter-spacing: -.035em;
+}
+h1 {font-size: clamp(44px, 5vw, 60px); letter-spacing: -.045em; margin-left: -.04em}
+h3, h4 {font: 600 1em/1.5 var(--sans)}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(16px, 2.6vw, 32px);
+  min-height: 66px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+nav a {color: var(--text); padding: 10px 0; white-space: nowrap}
+nav a:hover, .page-links a {color: var(--accent)}
+.page-links {display: flex; column-gap: inherit; margin-inline-start: auto}
+
+#about, .row {
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 1fr);
+  column-gap: var(--gutter);
+}
+#about {padding-block: 48px 39px; align-items: center}
+.portrait img {aspect-ratio: 1 / 1.1; object-fit: cover; border-radius: 2px}
+.bio {font-size: 17px; line-height: 1.6; margin-top: 11px; text-wrap: pretty}
+.bio p + p {margin-top: 12px}
+.profiles {display: flex; flex-wrap: wrap; gap: 3px 21px; font-size: 14px; margin-top: 16px}
+.profiles a {padding: 2px 0}
+.profiles a:first-child {font-family: var(--mono); font-size: .95em; color: var(--ink); align-self: center}
+
+main section + section {padding-block: 36px; border-top: 1px solid var(--rule)}
+
+/* Keep the bullet outside the text so all continuation lines align. */
+.year {display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 16px}
+.year h3 {color: var(--secondary); font: 14px/1.75 var(--mono)}
+.year + .year {margin-top: 23px}
+.year ul {list-style: disc outside; padding-inline-start: 1em}
+.year li {text-wrap: pretty; padding-inline-start: .25em}
+.year li::marker {color: var(--accent); font-size: .9em}
+.news-list li + li {margin-top: 10px}
+.honors {font-size: 14.5px; line-height: 1.7}
+.honors .year + .year {margin-top: 14px}
+.honors li + li {margin-top: 4px}
+
+/* Bibliography */
+.venue, figcaption {color: var(--secondary)}
+.paper + .paper {margin-top: 22px}
+.paper h3 {font: 500 23px/1.19 var(--serif); letter-spacing: -.019em}
+.paper :is(h3, h4) a {color: inherit}
+.paper :is(h3, h4) a:hover {color: var(--accent)}
+.authors {font-size: 14.5px; margin-top: 4px}
+.authors sup {line-height: 0}
+.note {display: inline-block; margin-left: .35em; font-size: 12px; color: var(--secondary)}
+.paper-actions {display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 3px; font-size: 14px}
+summary {list-style: none; width: fit-content}
+summary::-webkit-details-marker {display: none}
+.citation[open] {display: contents}
+.citation[open] summary {text-decoration: underline}
+.citation[open]::details-content, .bib {flex: 0 0 100%; min-width: 0}
+.bib {background: var(--muted-bg); padding: 16px}
+pre {font: 12px/1.65 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap}
+.copy {margin-top: 8px}
+
+.earlier-work {margin-top: 23px; border-top: 1px solid var(--rule); padding-top: 14px}
+.earlier-work > h3 {margin-bottom: 4px; font-size: 13px; font-weight: 500; color: var(--secondary)}
+.earlier-paper > summary {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 5px;
+  color: var(--secondary);
+  font-size: 14px;
+}
+.earlier-paper > summary::before {content: '›'; font: 17px/1 Georgia, serif}
+.earlier-paper[open] > summary::before {transform: rotate(90deg)}
+.earlier-paper > summary:hover {text-decoration: none}
+.earlier-paper .short-title {font-weight: 500; color: var(--text)}
+.earlier-paper > summary:hover .short-title {color: var(--accent); text-decoration: underline}
+.earlier-paper .short-venue {margin-left: auto; white-space: nowrap; font-size: 13px}
+.earlier-paper .paper {margin: 6px 0 14px 14px}
+.earlier-paper h4 {font-size: 14px; font-weight: 500}
+.earlier-paper :is(.authors, .paper-actions) {font-size: 13px}
+.earlier-paper .authors {color: var(--secondary)}
+
+@media (pointer: coarse) {
+  .earlier-paper > summary {min-height: 44px; padding-block: 11px}
+}
+
+.page-title {padding-block: 44px 31px}
+.cv-heading {display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px}
+.cv-links {display: flex; gap: 20px; font-size: 14px}
+.cv-links a {padding-block: 5px}
+.cv-document {display: block; margin-bottom: 36px; border: 1px solid var(--rule); cursor: zoom-in}
+@media (prefers-color-scheme: dark) {
+  .cv-document img {filter: invert(1); opacity: .9}
+}
+
+/* Projects */
+.project-group + .project-group {padding: 0; border: 0; margin-top: 16px}
+.project-group > h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  font: 550 16px/1.5 var(--sans);
+  letter-spacing: -.01em;
+  color: var(--accent);
+}
+.project-group > h2::after {content: ""; flex: 1; border-top: 1px solid var(--rule)}
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 35%;
+  align-items: center;
+  gap: var(--gutter);
+  padding-block: 34px;
+}
+.project + .project {border-top: 1px solid var(--rule)}
+.project h3 {font: 500 30px/1.08 var(--serif); letter-spacing: -.035em; margin-bottom: 12px}
+.project p {text-wrap: pretty; font-size: 16px; line-height: 1.58}
+.project-text p + p {margin-top: 12px}
+
+.gallery {min-width: 0}
+.gallery-frames {display: flex; flex-wrap: wrap; gap: 8px}
+.figure {display: block; width: 100%; cursor: zoom-in}
+.figure + .figure {width: 44px}
+.figure + .figure img, .viewer-index img {aspect-ratio: 1; object-fit: cover; border-radius: 2px}
+.figure + .figure img[src$=".svg"], .viewer-index img[src$=".svg"] {object-fit: contain}
+.advance {
+  display: grid;
+  grid-template: 100% / 100%;
+  width: 100%;
+  aspect-ratio: 1.34;
+  touch-action: pan-y pinch-zoom;
+}
+.advance img {width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0}
+.inline-name {display: block; font-size: 13px; text-align: center}
+.gallery-tools {display: flex; align-items: center; margin: 1px -10px -8px; font-size: 13px}
+.inline-count {color: var(--text); text-align: center; font: 12px/1.3 var(--mono); min-width: 7ch; white-space: nowrap}
+.step {display: grid; place-items: center; width: 40px; height: 42px; color: var(--ink)}
+.step::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.backward::before {transform: rotate(-135deg)}
+.step:hover {color: var(--accent)}
+.gallery-open {margin-left: auto; padding-inline: 10px; min-height: 42px; white-space: nowrap}
+.gallery-open span {margin-left: 2px}
+.gallery :is(.step, .gallery-open):focus-visible {outline-offset: -3px}
+
+html:has(.viewer[open]) {overflow: hidden}
+.viewer {
+  width: min(1100px, 95vw);
+  max-width: 95vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  background: var(--page);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+.viewer::backdrop {background: rgb(9 11 12 / 78%)}
+.viewer header, .viewer-meta, .viewer-stage {display: flex; align-items: center}
+.viewer header {padding: 12px 14px 10px 26px; justify-content: space-between; gap: 12px}
+.viewer h2 {font-size: 25px; margin: 0 auto 0 0}
+.viewer .viewer-zoom {font-size: 13px; min-height: 44px; color: var(--accent)}
+.viewer button {color: var(--ink); flex-shrink: 0}
+.viewer :focus-visible {outline-offset: -2px}
+.viewer button:hover {text-decoration: none; color: var(--accent)}
+.close-viewer, .viewer-stage button {width: 44px; height: 44px; font: 28px/1 var(--sans)}
+.viewer-stage {justify-content: center; padding-inline: 8px}
+.viewer-stage button {font: 42px/1 Georgia, serif; padding-bottom: 8px}
+.viewer-image {
+  display: grid;
+  place-items: safe center;
+  min-width: 0;
+  flex: 1;
+  max-width: 960px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: zoom-in;
+  height: clamp(185px, 62vh, 760px);
+  height: clamp(185px, min(64dvh, 94dvh - 224px), 760px);
+}
+.viewer-image img {width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain}
+.viewer-image:not(.zoomed) {grid-template: 100% / 100%; touch-action: pan-y pinch-zoom}
+.viewer-image.zoomed {display: block; cursor: zoom-out}
+.viewer-image.zoomed img {width: max(200%, 880px); max-width: none; height: auto}
+.viewer-meta {min-height: calc(34px + 2lh); padding: 17px 5%; font-size: 14px; gap: 18px; align-items: baseline}
+.viewer-position {font: 13px/1.4 var(--mono); color: var(--secondary); white-space: nowrap}
+.viewer-index:not([hidden]) {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  max-width: 94%;
+  width: max-content;
+  margin: 0 auto 12px;
+  padding: 5px 4px 8px;
+  scrollbar-width: thin;
+}
+.viewer-index button {width: 54px; opacity: .68}
+.viewer-index button:hover, .viewer-index button[aria-pressed="true"] {opacity: 1}
+.viewer-index button[aria-pressed="true"] {outline: 2px solid var(--accent); outline-offset: 2px}
+@media (min-width: 761px) and (max-width: 930px) {
+  .step {width: 34px}
+  .gallery-open {font-size: 12px}
+  .gallery-open span {display: none}
+}
+@media (max-width: 670px) {
+  .viewer header {padding: 9px 4px 8px 14px}
+  .viewer h2 {font-size: 21px}
+  .viewer-stage {padding-inline: 2px}
+  .viewer-stage button {width: 33px; font-size: 36px}
+  .viewer-meta {padding: 14px; gap: 10px; font-size: 13px}
+  .viewer-position {font-size: 12px}
+  .viewer-index button {width: 46px}
+  .viewer-image {height: clamp(160px, min(47dvh, 82vw), 440px)}
+  .viewer-meta {min-height: calc(28px + 4lh)}
+  .viewer header {gap: 6px}
+}
+figcaption {font-size: 12px; margin-top: 9px; line-height: 1.42}
+
+footer {margin-top: auto; display: flex; justify-content: space-between; font-size: 13px; color: var(--secondary); border-top: 1px solid var(--rule); padding-block: 25px 38px}
+
+@media (max-width: 940px) {
+  :root {--margin: 23%; --gutter: 4%}
+  .wrap {width: 91%}
+  #about {padding-block: 35px}
+  .bio {font-size: 16px}
+  h2 {font-size: 29px}
+  .profiles {column-gap: 15px; font-size: 13px}
+  .year {gap: 7px}
+}
+@media (max-width: 760px) {
+  .wrap {width: min(91%, 650px)}
+  main section + section {padding-block: 29px}
+  .row {display: block}
+  h2 {margin-bottom: 17px}
+  .page-title {padding-block: 32px 24px}
+  .project {display: block; padding-block: 28px}
+  .project figure {max-width: 360px; margin: 20px auto 0}
+  .project h3 {font-size: 26px}
+  .profiles a:first-child {width: 100%}
+  figcaption {font-size: 11px}
+}
+@media (max-width: 620px) {
+  .wrap {width: calc(100% - 38px)}
+  nav {min-height: 54px; font-size: 14px; gap: 0 20px}
+  nav a {padding: 7px 0}
+  #about {grid-template-columns: 24% minmax(0, 1fr); gap: 20px; padding-block: 29px}
+  .intro {display: contents}
+  h1 {font-size: clamp(36px, 11vw, 52px); margin: 0; line-height: 1}
+  .portrait img {aspect-ratio: 1}
+  .bio, .profiles {grid-column: 1/-1; margin-top: 0}
+  .profiles {margin-top: -6px; gap: 1px 16px}
+  .profiles a {padding: 5px 0}
+  .year {grid-template-columns: 40px minmax(0, 1fr); gap: 11px}
+  .year h3 {font-size: 13px}
+  .news-list li + li {margin-top: 12px}
+  .honors li + li {margin-top: 5px}
+  .venue {width: 100%}
+  .paper-actions a, summary {padding-block: 5px}
+  .earlier-paper .topic {display: none}
+  figcaption {font-size: 12px}
+}
+@media (max-width: 445px) {
+  nav {column-gap: 14px}
+}
+@media (max-width: 410px) {
+  nav {font-size: 13px; column-gap: 12px}
+  .profiles {column-gap: 12px}
+}
+@media (max-width: 360px) {
+  nav {font-size: 12.5px; column-gap: 8px}
+  .wrap {width: calc(100% - 28px)}
+  #about {column-gap: 13px}
+  .year {display: block}
+  .year h3 {margin-bottom: 6px}
+}
+@media print {
+  nav, footer, .citation, .gallery-tools, .earlier-paper > summary {display: none}
+  .earlier-paper::details-content {content-visibility: visible}
+  .earlier-paper .paper {display: block; margin-left: 0}
+  :root {color-scheme: light;--page: white; --ink: black; --text: black; --accent: black; --secondary: #444}
+  .wrap {width: 100%}
+  article, li {break-inside: avoid}
+  main section + section {padding-block: 20px}
+}
