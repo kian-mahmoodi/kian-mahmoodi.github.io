@@ -85,6 +85,7 @@
     }
     dialog.showModal();
     show(start);
+    window.umami?.track?.('Gallery open', { project: gallery.title });
   }
 
   for (const project of document.querySelectorAll('.project')) {
