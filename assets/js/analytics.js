@@ -1,3 +1,18 @@
+// Umami strips the query string from both the page URL and the referrer.
+// Restore only campaign tags on the current page, never the full query string.
+window.addCampaignTags = function (type, payload) {
+  if (!payload.url || !location.search) return payload;
+
+  const tags = new URLSearchParams(location.search);
+  const page = new URL(payload.url, location.origin);
+  for (const name of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    const value = tags.get(name);
+    if (value) page.searchParams.set(name, value);
+  }
+  payload.url = page.href;
+  return payload;
+};
+
 // Leave links and native PDF downloads to the browser, even if analytics is blocked.
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href]');
